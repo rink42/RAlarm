@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07131b" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+    <link rel="manifest" href="./manifest.json" />
+    <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+    <title>鬧鐘 PWA</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div id="updateBanner" class="update-banner" hidden>
+      <span>已有新版本可用</span>
+      <button id="reloadAppBtn" type="button">重新整理</button>
+    </div>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">PWA</p>
+          <h1>鬧鐘</h1>
+        </div>
+        <button id="addAlarmBtn" class="icon-btn" aria-label="新增鬧鐘">+</button>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div>
+            <p class="hero-label">下一個鬧鐘</p>
+            <p id="nextAlarmText" class="hero-time">--:--</p>
+            <p id="nextAlarmMeta" class="hero-meta">尚未設定</p>
+          </div>
+        </section>
+
+        <section class="alarm-list" id="alarmList" aria-label="鬧鐘列表"></section>
+      </main>
+
+      <nav class="bottom-nav" aria-label="主要功能">
+        <button class="nav-item active">鬧鐘</button>
+        <button class="nav-item">世界時鐘</button>
+        <button class="nav-item">計時器</button>
+        <button class="nav-item">碼表</button>
+        <button class="nav-item">就寢時間</button>
+      </nav>
+    </div>
+
+    <dialog id="alarmDialog" class="alarm-dialog">
+      <form id="alarmForm" method="dialog" class="dialog-card">
+        <h2>選取時間</h2>
+        <div class="time-picker">
+          <label>
+            <span>時</span>
+            <input id="alarmHour" type="number" min="0" max="23" required />
+          </label>
+          <span class="colon">:</span>
+          <label>
+            <span>分</span>
+            <input id="alarmMinute" type="number" min="0" max="59" required />
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label class="field">
+            <span>重複</span>
+            <select id="alarmRepeat">
+              <option value="每天">每天</option>
+              <option value="週一到週五">週一到週五</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="form-row">
+          <label class="field">
+            <span>聲音模式</span>
+            <select id="alarmSoundMode">
+              <option value="system">系統預設音</option>
+              <option value="custom">系統預設音 + mp3</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="sound-box">
+          <div class="sound-box-header">
+            <span>目前聲音</span>
+            <div class="sound-actions">
+              <label class="file-btn">
+                <input id="alarmSoundFiles" type="file" accept="audio/mpeg,audio/mp3" multiple />
+                選擇 mp3
+              </label>
+              <label class="file-btn file-btn-secondary">
+                <input id="alarmSoundFolder" type="file" accept="audio/mpeg,audio/mp3" multiple webkitdirectory />
+                選擇資料夾
+              </label>
+            </div>
+          </div>
+          <div id="soundList" class="sound-list"></div>
+        </div>
+
+        <div class="dialog-actions">
+          <button type="button" id="cancelDialogBtn" class="ghost-btn">取消</button>
+          <button type="submit" class="primary-btn">確定</button>
+        </div>
+      </form>
+    </dialog>
+
+    <section id="ringingOverlay" class="ringing-overlay" hidden>
+      <div class="ringing-panel">
+        <p class="ringing-label">鬧鐘響了</p>
+        <h2 id="ringingTime">--:--</h2>
+        <p class="ringing-subtitle">左邊兩個滑動操作</p>
+
+        <div class="swipe-stack">
+          <div class="swipe-row" data-action="snooze">
+            <div class="swipe-track">
+              <div class="swipe-fill"></div>
+              <div class="swipe-handle">取消</div>
+              <span>滑動取消，5 分鐘後再響</span>
+            </div>
+          </div>
+          <div class="swipe-row" data-action="dismiss">
+            <div class="swipe-track">
+              <div class="swipe-fill dismiss"></div>
+              <div class="swipe-handle">關閉</div>
+              <span>滑動關閉，停止響鈴</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <template id="alarmItemTemplate">
+      <article class="alarm-card">
+        <div class="alarm-info">
+          <p class="alarm-repeat"></p>
+          <p class="alarm-time"></p>
+          <p class="alarm-sound"></p>
+        </div>
+        <label class="switch">
+          <input type="checkbox" />
+          <span class="slider"></span>
+        </label>
+      </article>
+    </template>
+
+    <script type="module" src="./app.js"></script>
+  </body>
+</html>
